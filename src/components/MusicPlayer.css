@@ -1,0 +1,205 @@
+.music-player-dock {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  max-width: calc(100vw - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+/* Autoplay Blocked Fallback Pill */
+.autoplay-prompt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--champagne);
+  background: linear-gradient(135deg, #fffdf9 0%, #ede5f6 100%);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(140, 114, 176, 0.25);
+  cursor: pointer;
+  animation: glowPulse 2.6s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.autoplay-prompt-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.music-player-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 122, 0.55);
+  box-shadow: 0 12px 30px rgba(59, 51, 68, 0.16);
+  color: var(--ink-primary);
+}
+
+.music-player-card--compact {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+}
+
+.music-disc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--champagne-light) 100%);
+  border: 1.5px solid var(--champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lavender-deep);
+  flex-shrink: 0;
+}
+
+.music-disc.spinning {
+  animation: spinDisc 6s linear infinite;
+}
+
+@keyframes spinDisc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-info {
+  min-width: 145px;
+  max-width: 215px;
+}
+
+.music-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.music-title {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-track-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--lavender-deep);
+  background: var(--lavender-soft);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.music-subtitle {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-playlist-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.music-playlist-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(140, 114, 176, 0.28);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.music-playlist-dot.active {
+  width: 16px;
+  border-radius: 999px;
+  background: var(--lavender-deep);
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.music-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 178, 223, 0.55);
+  background: var(--cream-bg);
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.music-icon-btn:hover {
+  background: var(--lavender-soft);
+  transform: scale(1.06);
+}
+
+.music-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.music-volume-slider {
+  width: 54px;
+  accent-color: var(--lavender-deep);
+  cursor: pointer;
+}
+
+@media (max-width: 580px) {
+  .music-player-dock {
+    right: calc(0.65rem + env(safe-area-inset-right, 0px));
+    bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 1.3rem);
+  }
+
+  .music-player-card {
+    padding: 0.55rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .music-volume-slider {
+    display: none;
+  }
+
+  .music-info {
+    min-width: 96px;
+    max-width: 132px;
+  }
+
+  .music-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}

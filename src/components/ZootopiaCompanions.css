@@ -1,0 +1,83 @@
+.zootopia-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.zootopia-companion {
+  position: absolute;
+  opacity: 0.86;
+  filter: drop-shadow(0 8px 18px rgba(59, 51, 68, 0.1));
+}
+
+.zootopia-companion--bunny {
+  left: 18px;
+  bottom: 24px;
+}
+
+.zootopia-companion--fox {
+  right: 22px;
+  top: 110px;
+}
+
+@keyframes companionBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes companionWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.companion-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: companionBlink 4.8s ease-in-out infinite;
+}
+
+.companion-paw-wave {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: companionWave 2.8s ease-in-out infinite;
+}
+
+/* Keep content safely above companions */
+main > section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Scale down gently on tablets and hide on narrow phones to prevent any overlap */
+@media (max-width: 1200px) {
+  .zootopia-companion {
+    transform: scale(0.8);
+    opacity: 0.72;
+  }
+
+  .zootopia-companion--bunny {
+    left: 6px;
+    bottom: 12px;
+  }
+
+  .zootopia-companion--fox {
+    right: 6px;
+    top: 84px;
+  }
+}
+
+@media (max-width: 900px) {
+  .zootopia-bg-layer {
+    display: none;
+  }
+}

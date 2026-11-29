@@ -1,0 +1,211 @@
+.letter-section {
+  position: relative;
+}
+
+.envelope-stage {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Closed / Opening Envelope */
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 270px;
+  margin: 1rem auto;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #fffdf9 0%, #f3eadb 100%);
+  border: 1.5px solid rgba(212, 175, 122, 0.6);
+  box-shadow: var(--shadow-polaroid);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2rem 1.5rem;
+}
+
+/* Diagonal envelope pocket lines */
+.envelope-pocket-left,
+.envelope-pocket-right {
+  position: absolute;
+  bottom: 0;
+  width: 60%;
+  height: 62%;
+  background: rgba(242, 228, 201, 0.35);
+  border-top: 1px solid rgba(212, 175, 122, 0.45);
+  pointer-events: none;
+}
+
+.envelope-pocket-left {
+  left: -10%;
+  transform: rotate(22deg);
+  transform-origin: bottom left;
+}
+
+.envelope-pocket-right {
+  right: -10%;
+  transform: rotate(-22deg);
+  transform-origin: bottom right;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 145px;
+  background: linear-gradient(180deg, #efe4f5 0%, #e1d2ee 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(198, 178, 223, 0.7);
+  transform-origin: top center;
+  z-index: 4;
+  box-shadow: 0 6px 14px rgba(59, 51, 68, 0.08);
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e7cba0 0%, #c69a5c 100%);
+  border: 2px solid #fffdf9;
+  box-shadow: 0 6px 14px rgba(169, 131, 77, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffdf9;
+  z-index: 5;
+}
+
+.envelope-label {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.envelope-tap-hint {
+  position: relative;
+  z-index: 3;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  margin-top: 0.35rem;
+}
+
+/* Emerging Letter Sheet */
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #fffdf9 0%, #f8f2e7 100%);
+  border: var(--border-gold);
+  border-radius: 18px;
+  padding: 3rem 2.5rem 2.5rem;
+  box-shadow: var(--shadow-polaroid);
+}
+
+.letter-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgba(212, 175, 122, 0.55);
+}
+
+.letter-sheet-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--lavender-deep);
+}
+
+.letter-body-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.38rem, 2.5vw, 1.62rem);
+  line-height: 1.65;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: var(--lavender-deep);
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blinkCursor 0.85s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  to {
+    visibility: hidden;
+  }
+}
+
+.letter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.letter-skip-btn {
+  border: 1px solid rgba(198, 178, 223, 0.7);
+  background: rgba(229, 220, 240, 0.45);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.letter-skip-btn:hover {
+  background: var(--lavender-soft);
+}
+
+@media (max-width: 640px) {
+  .letter-sheet {
+    padding: 2rem 1.15rem 1.5rem;
+  }
+
+  .letter-sheet-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .letter-body-text {
+    font-size: 1.32rem;
+    line-height: 1.58;
+    overflow-wrap: break-word;
+  }
+
+  .envelope-wrapper {
+    height: 225px;
+    max-width: 100%;
+  }
+}

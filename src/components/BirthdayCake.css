@@ -1,0 +1,310 @@
+.cake-stage {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(255, 253, 249, 0.92) 0%, rgba(229, 220, 240, 0.42) 100%);
+  border: var(--border-gold);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cake-confetti-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.cake-confetti-piece {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  border-radius: 3px;
+}
+
+/* Grand Wish Celebration Overlay (non-blocking) */
+.wish-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+  overflow: hidden;
+}
+
+.wish-popup-badge {
+  position: absolute;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid var(--champagne);
+  box-shadow: 0 12px 28px rgba(59, 51, 68, 0.16);
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.wish-popup-badge--lavender {
+  background: linear-gradient(135deg, #f3edf9 0%, #e5dcf0 100%);
+  border-color: var(--lavender-mid);
+  color: var(--lavender-deep);
+}
+
+.wish-popup-badge--blue {
+  background: linear-gradient(135deg, #f5f9fc 0%, #dce6ef 100%);
+  border-color: var(--dusty-blue);
+  color: var(--dusty-blue-deep);
+}
+
+.wish-popup-badge--sage {
+  background: linear-gradient(135deg, #f4f8f4 0%, #e0eadf 100%);
+  border-color: var(--sage);
+  color: var(--sage-deep);
+}
+
+.wish-balloon {
+  position: absolute;
+  bottom: -95px;
+  width: 42px;
+  height: 52px;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow:
+    inset -6px -8px 14px rgba(59, 51, 68, 0.12),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.65);
+}
+
+.wish-balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  width: 1px;
+  height: 24px;
+  background: rgba(98, 88, 109, 0.45);
+}
+
+.wish-confetti-global {
+  position: absolute;
+  top: -16px;
+  border-radius: 3px;
+}
+
+/* Cake Illustration */
+.cake-container {
+  position: relative;
+  width: 260px;
+  margin: 1.75rem auto 2rem;
+  padding-top: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-glow {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 228, 201, 0.78) 0%, rgba(198, 178, 223, 0.3) 50%, transparent 75%);
+  filter: blur(10px);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.cake-glow--dim {
+  opacity: 0.25;
+}
+
+.cake-candles-row {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 3;
+}
+
+.cake-candle {
+  position: relative;
+  width: 11px;
+  height: 46px;
+  border-radius: 5px 5px 2px 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fffdf9 0px,
+    #fffdf9 5px,
+    #d8c7eb 5px,
+    #d8c7eb 10px
+  );
+  border: 1px solid rgba(212, 175, 122, 0.55);
+  box-shadow: 0 3px 6px rgba(59, 51, 68, 0.12);
+}
+
+.cake-wick {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 6px;
+  background: #4e4459;
+  border-radius: 2px;
+}
+
+.cake-flame {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 13px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 65%, #fff9d6 0%, #f5c35b 50%, #e08e45 100%);
+  box-shadow: 0 0 12px rgba(245, 195, 91, 0.85), 0 0 22px rgba(212, 175, 122, 0.55);
+}
+
+.cake-smoke {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: rgba(138, 127, 150, 0.45);
+  filter: blur(2px);
+}
+
+/* Cake Tiers */
+.cake-tier-top {
+  position: relative;
+  width: 168px;
+  height: 54px;
+  border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f5ecdc 100%);
+  border: 1.5px solid rgba(212, 175, 122, 0.55);
+  box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.9);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.cake-icing-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #e5dcf0 0%, #cbb7e3 100%);
+  border-bottom: 2px solid rgba(212, 175, 122, 0.65);
+  border-radius: 12px 12px 10px 10px;
+}
+
+.cake-tier-bottom {
+  position: relative;
+  width: 222px;
+  height: 70px;
+  margin-top: -4px;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f1e4cf 100%);
+  border: 1.5px solid rgba(212, 175, 122, 0.6);
+  box-shadow:
+    inset 0 6px 12px rgba(255, 255, 255, 0.85),
+    0 12px 24px rgba(59, 51, 68, 0.12);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cake-icing-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(180deg, #f2e4c9 0%, #dfc08a 100%);
+  border-bottom: 2px solid rgba(198, 178, 223, 0.65);
+}
+
+.cake-pearls {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cake-pearl {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d8c7eb;
+  border: 1px solid #d4af7a;
+}
+
+.cake-plate {
+  width: 256px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f2e4c9 0%, #d4af7a 100%);
+  box-shadow: 0 8px 18px rgba(59, 51, 68, 0.15);
+  margin-top: -2px;
+}
+
+.cake-wish-message {
+  max-width: 520px;
+  margin: 1.5rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: var(--cream-card);
+  border: var(--border-lavender);
+  font-family: var(--font-hand);
+  font-size: 1.55rem;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.cake-relight-btn {
+  margin-top: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--lavender-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  min-height: 40px;
+}
+
+@media (max-width: 540px) {
+  .cake-stage {
+    padding: 2.25rem 1rem;
+    border-radius: 20px;
+  }
+
+  .cake-container {
+    transform: scale(0.88);
+    margin: 1rem auto 1.4rem;
+  }
+
+  .cake-wish-message {
+    font-size: 1.32rem;
+    padding: 1rem 1.15rem;
+  }
+
+  .wish-popup-badge {
+    max-width: calc(100vw - 2rem);
+    white-space: normal;
+    text-align: center;
+    font-size: 1.12rem;
+    padding: 0.5rem 0.9rem;
+  }
+}

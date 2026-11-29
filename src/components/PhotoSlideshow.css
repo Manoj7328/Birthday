@@ -1,0 +1,236 @@
+.slideshow-section {
+  position: relative;
+}
+
+.slideshow-stage {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: rgba(255, 253, 249, 0.72);
+  border: var(--border-gold);
+  border-radius: 28px;
+  padding: 2.5rem 2rem 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.polaroid-frame {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  background: #fffdf9;
+  padding: 1.15rem 1.15rem 2rem;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 122, 0.38);
+  box-shadow: var(--shadow-polaroid);
+}
+
+.polaroid-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 55vh, 460px);
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(229, 220, 240, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(220, 230, 239, 0.55) 0%, transparent 55%),
+    linear-gradient(145deg, #faf6f0 0%, #f3ece1 100%);
+  border: 1px solid rgba(212, 175, 122, 0.25);
+}
+
+.polaroid-slide-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-photo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(59, 51, 68, 0.12);
+}
+
+.polaroid-photo-zoom {
+  animation: gentlePortraitZoom 14s ease-in-out infinite;
+}
+
+@keyframes gentlePortraitZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(229, 220, 240, 0.65), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(224, 234, 223, 0.6), transparent 55%),
+    #f9f5ee;
+  color: var(--ink-secondary);
+}
+
+.polaroid-placeholder-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.9);
+  border: var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lavender-deep);
+  margin-bottom: 0.9rem;
+  box-shadow: 0 6px 16px rgba(59, 51, 68, 0.08);
+}
+
+.polaroid-placeholder-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.25rem;
+}
+
+.polaroid-placeholder-hint {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.polaroid-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+}
+
+.polaroid-tag {
+  background: var(--lavender-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  line-height: 1.3;
+  color: var(--ink-primary);
+  text-align: center;
+  margin-top: 0.35rem;
+}
+
+/* Controls */
+.slideshow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.85rem;
+  flex-wrap: wrap;
+}
+
+.slide-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 122, 0.55);
+  background: var(--cream-card);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(59, 51, 68, 0.07);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slide-ctrl-btn:hover {
+  transform: translateY(-2px);
+  background: var(--champagne-light);
+  box-shadow: 0 8px 18px rgba(59, 51, 68, 0.11);
+}
+
+.slide-ctrl-btn--primary {
+  background: linear-gradient(135deg, #ede5f6 0%, #dcd0eb 100%);
+  border-color: var(--lavender-mid);
+}
+
+.slideshow-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.slideshow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(140, 114, 176, 0.28);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, width 0.25s ease;
+}
+
+.slideshow-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--lavender-deep);
+}
+
+@media (max-width: 640px) {
+  .slideshow-stage {
+    padding: 1.5rem 0.85rem 1.35rem;
+    border-radius: 20px;
+  }
+
+  .polaroid-frame {
+    padding: 0.75rem 0.75rem 1.3rem;
+  }
+
+  .polaroid-viewport {
+    height: clamp(235px, 46vh, 360px);
+    padding: 0.45rem;
+  }
+
+  .slideshow-controls {
+    gap: 0.55rem;
+  }
+
+  .slide-ctrl-btn {
+    min-height: 44px;
+    padding: 0 0.95rem;
+    font-size: 0.84rem;
+  }
+}

@@ -1,0 +1,303 @@
+/* ==========================================================================
+   LITHANYA'S BIRTHDAY SURPRISE — GLOBAL SCRAPBOOK STYLES
+   Balanced Palette: Cream/Ivory, Soft Lavender, Dusty Blue, Sage Green,
+   Champagne Gold, and minor Muted Rose accents.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --cream-bg: #faf6f0;
+  --cream-card: #fffdf9;
+  --ivory-warm: #f3ece1;
+  --paper-aged: #efe5d5;
+
+  --lavender-soft: #e5dcf0;
+  --lavender-mid: #c6b2df;
+  --lavender-deep: #8c72b0;
+
+  --dusty-blue-soft: #dce6ef;
+  --dusty-blue: #8ba5bd;
+  --dusty-blue-deep: #5d7a94;
+
+  --sage-soft: #e0eadf;
+  --sage: #9cb29a;
+  --sage-deep: #6b8569;
+
+  --champagne-light: #f2e4c9;
+  --champagne: #d4af7a;
+  --champagne-deep: #a9834d;
+
+  --muted-rose-soft: #f0dfdf;
+  --muted-rose: #c99898;
+
+  /* Typography */
+  --ink-primary: #3b3344;
+  --ink-secondary: #62586d;
+  --ink-muted: #8a7f96;
+
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadows & Borders */
+  --shadow-soft: 0 10px 30px rgba(59, 51, 68, 0.08);
+  --shadow-card: 0 14px 36px rgba(59, 51, 68, 0.1), 0 2px 8px rgba(59, 51, 68, 0.05);
+  --shadow-polaroid: 0 18px 40px rgba(59, 51, 68, 0.14), 0 4px 12px rgba(59, 51, 68, 0.06);
+  --border-gold: 1px solid rgba(212, 175, 122, 0.45);
+  --border-lavender: 1px solid rgba(198, 178, 223, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--cream-bg);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(229, 220, 240, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(220, 230, 239, 0.5) 0%, transparent 42%),
+    radial-gradient(circle at 50% 80%, rgba(224, 234, 223, 0.45) 0%, transparent 50%),
+    linear-gradient(180deg, #faf6f0 0%, #f5efe6 100%);
+  background-attachment: fixed;
+  line-height: 1.65;
+  overflow-x: hidden;
+  max-width: 100%;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Subtle paper grain overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(169, 131, 77, 0.025) 0px,
+      rgba(169, 131, 77, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(rgba(59, 51, 68, 0.035) 1px, transparent 0);
+  background-size: 100% 28px, 18px 18px;
+  border-radius: inherit;
+}
+
+/* Shared Section Layout */
+.section-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.25rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  background: rgba(229, 220, 240, 0.55);
+  border: 1px solid rgba(198, 178, 223, 0.6);
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+/* Scrapbook Washi Tape */
+.washi-tape {
+  position: absolute;
+  width: 96px;
+  height: 26px;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 220, 240, 0.82),
+    rgba(220, 230, 239, 0.78)
+  );
+  border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 6px rgba(59, 51, 68, 0.08);
+  backdrop-filter: blur(2px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.washi-tape--gold {
+  background: linear-gradient(
+    135deg,
+    rgba(242, 228, 201, 0.88),
+    rgba(212, 175, 122, 0.45)
+  );
+}
+
+.washi-tape--sage {
+  background: linear-gradient(
+    135deg,
+    rgba(224, 234, 223, 0.9),
+    rgba(156, 178, 154, 0.45)
+  );
+}
+
+/* Buttons */
+.btn-scrapbook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--champagne);
+  background: linear-gradient(135deg, #fffdf9 0%, #f2e4c9 100%);
+  color: var(--ink-primary);
+  box-shadow:
+    0 10px 24px rgba(169, 131, 77, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+}
+
+.btn-scrapbook:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px rgba(169, 131, 77, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-scrapbook:active {
+  transform: translateY(0);
+}
+
+.btn-lavender {
+  background: linear-gradient(135deg, #ede5f6 0%, #d7c7eb 100%);
+  border-color: var(--lavender-mid);
+  box-shadow:
+    0 10px 24px rgba(140, 114, 176, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn-lavender:hover {
+  box-shadow:
+    0 14px 28px rgba(140, 114, 176, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Section Divider */
+.scrapbook-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  max-width: 500px;
+  color: var(--champagne-deep);
+  opacity: 0.75;
+}
+
+.scrapbook-divider::before,
+.scrapbook-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 122, 0.65),
+    transparent
+  );
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 3.25rem 1rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .btn-scrapbook {
+    padding: 0.85rem 1.55rem;
+    min-height: 48px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .section-wrapper {
+    padding: 2.75rem 0.9rem;
+  }
+}

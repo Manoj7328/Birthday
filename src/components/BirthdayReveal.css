@@ -1,0 +1,112 @@
+.reveal-section {
+  position: relative;
+  min-height: 88dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(229, 220, 240, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 75% 30%, rgba(224, 234, 223, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(242, 228, 201, 0.5) 0%, transparent 55%);
+}
+
+.reveal-confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reveal-confetti-dot {
+  position: absolute;
+  border-radius: 3px;
+  opacity: 0.75;
+}
+
+.reveal-card {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  width: 100%;
+  background: var(--cream-card);
+  border: var(--border-gold);
+  border-radius: 24px;
+  padding: 4rem 2.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.reveal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  background: var(--sage-soft);
+  border: 1px solid rgba(156, 178, 154, 0.5);
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.reveal-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-bottom: 1.35rem;
+}
+
+.reveal-heading-accent {
+  background: linear-gradient(120deg, var(--lavender-deep), var(--champagne-deep), var(--dusty-blue-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reveal-subheading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-style: italic;
+  color: var(--ink-secondary);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.55;
+}
+
+.reveal-corner-flower {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.reveal-corner-flower--tl {
+  top: 18px;
+  left: 20px;
+}
+
+.reveal-corner-flower--br {
+  bottom: 18px;
+  right: 20px;
+}
+
+@media (max-width: 640px) {
+  .reveal-section {
+    min-height: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .reveal-card {
+    padding: 2.6rem 1.2rem;
+  }
+
+  .reveal-corner-flower {
+    transform: scale(0.78);
+  }
+}
